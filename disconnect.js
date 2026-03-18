@@ -40,15 +40,19 @@ async function disconnectUsers() {
 
       try {
 
-        await axios.post(
-          `https://api.meraki.com/api/v1/networks/${NETWORK_ID}/clients/${user.mac}/disconnect`,
-          {},
-          {
-            headers: {
-              "X-Cisco-Meraki-API-Key": MERAKI_API_KEY
-            }
-          }
-        );
+        await axios.put(
+  `https://api.meraki.com/api/v1/networks/${NETWORK_ID}/clients/provision`,
+  {
+    mac: user.mac,
+    devicePolicy: "Blocked"
+  },
+  {
+    headers: {
+      "X-Cisco-Meraki-API-Key": MERAKI_API_KEY,
+      "Content-Type": "application/json"
+    }
+  }
+);
 
         await doc.ref.update({
           status: "expired"
